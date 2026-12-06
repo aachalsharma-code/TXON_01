@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Predictive Maintenance — ML Test</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;gap:5px}
+input,select,button{padding:10px;font-size:15px}
+button{margin-top:18px;cursor:pointer}
+#result{margin-top:20px;padding:18px;border:1px solid #ddd;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>AI Predictive Maintenance</h1>
+<div class="grid">
+<label>Type<select id="type"><option>M</option><option>L</option><option>H</option></select></label>
+<label>Air Temperature [K]<input id="air" type="number" step="0.1" value="300"></label>
+<label>Process Temperature [K]<input id="process" type="number" step="0.1" value="310"></label>
+<label>Rotational Speed [rpm]<input id="rpm" type="number" value="1500"></label>
+<label>Torque [Nm]<input id="torque" type="number" step="0.1" value="40"></label>
+<label>Tool Wear [min]<input id="wear" type="number" value="100"></label>
+</div>
+<button onclick="predict()">Analyze with AI</button>
+<div id="result">Enter values and click Analyze.</div>
+<script>
+async function predict(){
+  const payload={
+    type:document.getElementById("type").value,
+    air_temperature:Number(document.getElementById("air").value),
+    process_temperature:Number(document.getElementById("process").value),
+    rpm:Number(document.getElementById("rpm").value),
+    torque:Number(document.getElementById("torque").value),
+    tool_wear:Number(document.getElementById("wear").value)
+  };
+  const r=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(!r.ok){document.getElementById("result").textContent=d.error||"Error";return;}
+  document.getElementById("result").innerHTML=
+    `<b>Status:</b> ${d.status}<br>
+     <b>Failure probability:</b> ${d.failure_probability}%<br>
+     <b>Health score:</b> ${d.health_score}%<br>
+     <b>Anomaly:</b> ${d.anomaly}<br>
+     <b>Recommendation:</b> ${d.recommendation}<br>
+     <b>Concerns:</b> ${d.concerns.join(", ")}`;
+}
+</script>
+</body>
+</html>
