@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the layout scale correctly on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website">
+  <title>Portfolio</title>
+
+  <!-- Google Fonts (the site still works with system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PERSONAL DETAILS: edit them in script.js (the PROFILE object at the top).
+    Elements with a data-text="..." attribute are filled in from there.
+  -->
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== 1. NAVIGATION BAR ========== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#home" class="logo" data-text="name">[Your Full Name]</a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
+        <button type="button" class="menu-toggle" id="menuToggle"
+                aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== 2. HOME / HERO ========== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Hi, I'm <span data-text="name">[Your Full Name]</span></h1>
+          <p class="hero-title" data-text="title">[Your Professional Title]</p>
+          <p class="hero-intro" data-text="tagline">[One line about what you enjoy building]</p>
+
+          <div class="button-row">
+            <a href="#projects" class="btn btn-primary">View my projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact me</a>
+          </div>
+
+          <div class="social-row">
+            <a data-link="github" href="#" class="text-link">GitHub</a>
+            <a data-link="linkedin" href="#" class="text-link">LinkedIn</a>
+            <a data-link="email" href="#" class="text-link">Email</a>
+          </div>
+        </div>
+
+        <!-- Signature element: your profile shown as a code file -->
+        <div class="code-card" aria-label="Profile summary">
+          <div class="code-bar"><i></i><i></i><i></i><span>profile.js</span></div>
+          <pre><code id="codePreview"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. ABOUT ME ========== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="avatar" id="avatar" aria-hidden="true">?</div>
+
+        <div class="reveal">
+          <h2>About me</h2>
+          <p class="about-text" data-text="about">[A short introduction about yourself]</p>
+
+          <dl class="facts">
+            <div><dt>College</dt><dd data-text="college">[Your College Name]</dd></div>
+            <div><dt>Course</dt><dd data-text="course">[Your Course]</dd></div>
+            <div><dt>Location</dt><dd data-text="location">[Your City]</dd></div>
+            <div><dt>Email</dt><dd data-text="email">[Your Email]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. SKILLS ========== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <p class="section-intro">The languages and tools I work with.</p>
+        <!-- Cards are created by script.js -->
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 5. PROJECTS ========== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <p class="section-intro">Things I have built. Filter them by type.</p>
+        <!-- Filter buttons and project cards are created by script.js -->
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 6. CONTACT ========== -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="section-intro">Have a question or an opportunity? Send me a message.</p>
+          <ul class="contact-list">
+            <li><strong>Email</strong><a data-link="email" data-text="email" href="#">[Your Email]</a></li>
+            <li><strong>Location</strong><span data-text="location">[Your City]</span></li>
+            <li><strong>GitHub</strong><a data-link="github" href="#">View my code</a></li>
+            <li><strong>LinkedIn</strong><a data-link="linkedin" href="#">Connect with me</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameError">
+            <small class="error" id="nameError"></small>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailError">
+            <small class="error" id="emailError"></small>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="messageError"></textarea>
+            <small class="error" id="messageError"></small>
+          </div>
+          <button type="submit" class="btn btn-primary" id="sendButton">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 7. FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> <span data-text="name">[Your Full Name]</span></p>
+      <div class="social-row">
+        <a data-link="github" href="#">GitHub</a>
+        <a data-link="linkedin" href="#">LinkedIn</a>
+        <a href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small pop-up message, e.g. when a link has not been added yet -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
